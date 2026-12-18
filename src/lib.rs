@@ -27,6 +27,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod assets;
 pub mod catalog;
+pub mod face;
 pub mod passport;
 pub mod roster;
 pub mod sha256;

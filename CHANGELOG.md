@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased — Bevy 0.20
+## 0.10.0 — 2026-12-19
+
+- Add the portable `face::FaceAnimation` parser, sRGB rasterizer, loop clock
+  and command-line preview for `ekza.face.v1`. Requires no optional features.
+
+### Bevy 0.20
 
 - Upgrade the optional Bevy integration to exactly Bevy 0.20.1 (`=0.20.1`) and
   Rust 1.97.1. Model handles, GLB scene labels and HTTP-only consumer features
   are unchanged; a future 0.20 patch cannot be selected implicitly.
 
-## Unreleased — 2026-10-11 account library assets
+### Account library assets
 
 - Read the account library's additive `assets` array (every kind, `/v2/assets`
   item shape, optional `library.reason`). Entries are parsed one at a time:
