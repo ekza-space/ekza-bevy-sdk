@@ -369,3 +369,40 @@ for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
 dual licensed as above, without any additional terms or conditions.
 
 SDK 0.9 targets Bevy 0.19.1 (Rust 1.95.0). Replace `SceneRoot` with `WorldAssetRoot` and `Handle<Scene>` with `Handle<WorldAsset>` in Bevy consumers. Existing GLB `#Scene0` labels, account credentials and catalogue wire formats are unchanged.
+
+## Animated avatar faces
+
+Use `face::FaceAnimation::from_json(bytes)` to validate an `ekza.face.v1` loop.
+Upload each `rgba(i)` once for `i` in `0..frame_count()`. Sample
+`frame_index(elapsed_ms)` to select the texture on the avatar's unlit display.
+OMOBA uses the material name `OMOBA_Face`. Keep photo textures separate.
+A valid file carries no ownership, game approval or permission to publish.
+
+```json
+{
+  "schema": "ekza.face.v1",
+  "name": "Blink",
+  "background": [8, 6, 25],
+  "frames": [
+    {"ms": 900, "strokes": [[[70,240,255],4,[[44,45],[44,58]]],[[70,240,255],4,[[84,45],[84,58]]]]},
+    {"ms": 140, "strokes": [[[70,240,255],3,[[38,55],[50,55]]],[[70,240,255],3,[[78,55],[90,55]]]]}
+  ]
+}
+```
+
+- A document is at most 16 KiB. A trimmed name is 1–32 ASCII letters, digits,
+  spaces, underscores or hyphens with at least one alphanumeric character.
+- Supply 2–16 frames of 100–2000 ms each, up to 10 seconds total. At least
+  two frames must differ in strokes. Timing wraps at the end of the loop.
+- Each frame holds 1–48 ordered strokes and at most 256 points in total.
+  Each stroke is `[[red,green,blue],radius,[[x,y],...]]`. Use sRGB bytes,
+  an integer radius of 1–12 pixels and at least one point in 0–127 per axis.
+  The origin is the top left. Single points make dots. The output is opaque
+  128×128 sRGB RGBA8. External URLs, scripts and extra fields are invalid.
+
+Render one loop to inspect it locally with FFmpeg.
+
+```sh
+cargo run --quiet --no-default-features --example face_preview < blink.json |
+  ffmpeg -f rawvideo -pix_fmt rgba -s 128x128 -r 25 -i - -vf scale=512:512 blink.gif
+```
